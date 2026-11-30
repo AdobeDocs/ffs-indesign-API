@@ -1,19 +1,17 @@
 ---
 title: Input Asset Caching with InDesign API
-description: Learn how input asset caching reuses downloaded assets and how to disable it for a job or organization.
+description: Introducing input asset caching for InDesign API and how to disable it for a job or organization.
 keywords:
   - Adobe InDesign API
   - input assets
   - asset caching
   - assetCache
-  - ETag
-  - pre-signed URLs
 hideBreadcrumbNav: true
 ---
 
 # Input Asset Caching
 
-Input asset caching lets InDesign API reuse previously downloaded input assets instead of downloading the same asset for every job. This can reduce download latency and network usage when jobs reuse assets such as documents, images, or fonts.
+InDesign API introduces input asset caching, a feature that allows previously downloaded input assets to be reused across jobs. This can improve performance.
 
 Caching is enabled by default unless disabled for your organization or an individual job. It does not change asset content, asset format, or job output. If caching is unavailable or an asset cannot be safely identified for caching, InDesign API downloads the asset from its source URL.
 
@@ -36,7 +34,7 @@ In the table below, **Job setting** refers to `params.generalSettings.assetCache
 
 ## Control caching for a job
 
-No additional parameters are needed to use caching. To disable caching for a specific job, set `params.generalSettings.assetCache.enabled` to `false` in your request. This setting applies at the job level; you do not need to configure each asset separately.
+Set `params.generalSettings.assetCache.enabled` to `false` to disable caching for a job. This setting applies to the whole job; you do not need to configure each asset separately.
 
 The following example disables caching for a [Rendition API](../working-with-rendition-api/index.md) request:
 
@@ -72,44 +70,14 @@ Keep the other parameters required by the API you are calling. See the [API refe
 | --- | --- | --- | --- | --- |
 | `params.generalSettings.assetCache.enabled` | boolean | No | `true` | Set to `false` to disable caching for the job. A value of `true` allows caching only when it is also enabled for your organization. |
 
-The `assetCache` object is optional. If `generalSettings`, `assetCache`, or `enabled` is omitted, the job-level setting defaults to `true`. Organization-level disablement still takes precedence.
+The `assetCache` object is optional. If `generalSettings`, `assetCache`, or `enabled` is omitted, the job-level setting defaults to `true`.
 
-### Disable caching for your organization
+## Disable caching for your organization
 
-To disable caching for your organization, contact the InDesign APIs team at [sharewithID@adobe.com](mailto:sharewithID@adobe.com). This disables caching for all jobs in your organization, and ignores the API attribute `params.generalSettings.assetCache.enabled`. You do not need to update each job request.
+To disable caching for your organization, contact the InDesign APIs team at [sharewithID@adobe.com](mailto:sharewithID@adobe.com). This disables caching for all jobs in your organization. You do not need to update each job request.
 
-## How assets are reused
+## Data handling
 
-When caching is enabled, InDesign API identifies each input asset by its ETag, a version identifier provided by your storage service, together with your organization and client application. You do not need to supply an ETag or cache identifier.
-
-- If a matching cached asset is available, the job reuses it.
-- If no matching cached asset is available, InDesign API downloads the asset and caches it when eligible.
-- If the asset has no usable ETag, InDesign API downloads it without caching.
-
-Caching does not guarantee a cache hit for every asset or job.
-
-## Retention and freshness
-
-Cached assets are retained for no more than **24 hours**. The cache lifetime is the shorter of:
-
-- 24 hours.
-- The remaining validity of the asset's pre-signed URL.
-
-For example, if the URL expires in six hours, the cache lifetime is at most six hours. If the URL remains valid for more than 24 hours, the cache lifetime is capped at 24 hours. Assets with already-expired pre-signed URLs are not cached.
-
-When asset content changes and its ETag changes, the service uses a different cache identifier. The updated content is downloaded and cached separately rather than reusing the previous version. Ensure your storage service updates the ETag when you replace asset content.
+Cached copies of input assets may be retained for up to **24 hours** or until the asset's pre-signed URL expires, whichever is sooner.
 
 Continue to provide valid [pre-signed URLs](../../getting-started/concepts/index.md#pre-signed-urls) for your input assets. Caching is not a replacement for maintaining access to the source assets.
-
-## Isolation and data handling
-
-- Cached assets are isolated by organization and client application, using identifiers from the authentication context.
-- Identical assets used by different organizations or client applications have different cache identifiers.
-- Pre-signed URLs and authentication credentials are not stored in the cache.
-- Cached asset files are temporary and are deleted after the retention period.
-
-## Fallback behavior
-
-Cache failures do not fail a job on their own. If the cache is unavailable, or a cached file is missing or unreadable, InDesign API downloads the asset from its source URL. The job still requires a successful download and remains subject to normal asset access and processing errors.
-
-No request changes are needed to use the default caching behavior; set `params.generalSettings.assetCache.enabled` to `false` when a job must always download its assets from their source URLs.
