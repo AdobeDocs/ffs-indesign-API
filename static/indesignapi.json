@@ -1405,12 +1405,12 @@
       },
       "AssetCacheSettings": {
         "type": "object",
-        "description": "Input asset caching settings for the job. Input asset caching is supported for files smaller than 100 MB. Caching is enabled by default. See [Input asset caching](https://developer.adobe.com/firefly-services/docs/indesign-apis/getting-started/concepts/#input-asset-caching).",
+        "description": "Input asset caching settings for the job. Input asset caching is supported for files smaller than 100 MB. File size limits and supported file extensions for input asset caching are subject to change. Any changes will be updated in the documentation. Caching is enabled by default. See [Input asset caching](https://developer.adobe.com/firefly-services/docs/indesign-apis/getting-started/concepts/#input-asset-caching).",
         "properties": {
           "enabled": {
             "type": "boolean",
             "default": true,
-            "description": "Set to false to disable input asset caching for this job. Input asset caching is supported for files smaller than 100 MB. Setting it to true cannot enable caching when it is disabled for your organization. See [Input asset caching](https://developer.adobe.com/firefly-services/docs/indesign-apis/getting-started/concepts/#input-asset-caching)."
+            "description": "Set to false to disable input asset caching for this job. Input asset caching is supported for files smaller than 100 MB. File size limits and supported file extensions for input asset caching are subject to change. Any changes will be updated in the documentation. Setting it to true cannot enable caching when it is disabled for your organization. See [Input asset caching](https://developer.adobe.com/firefly-services/docs/indesign-apis/getting-started/concepts/#input-asset-caching)."
           }
         }
       },

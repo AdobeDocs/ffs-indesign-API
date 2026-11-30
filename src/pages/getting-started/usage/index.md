@@ -103,6 +103,8 @@ This refers to files that have been submitted for processing.
 * Deleted from the local system after processing is complete.
 * When [input asset caching](../../guides/input-asset-caching/index.md) is enabled (the default), copies of input assets may be retained and reused for up to 24 hours or until the asset's pre-signed URL expires, whichever is sooner. Input asset caching is supported for files smaller than 100 MB.
 
+File size limits and supported file extensions for input asset caching are subject to change. Any changes will be updated in the documentation.
+
 ### Processed documents
 
 This refers to the output assets.

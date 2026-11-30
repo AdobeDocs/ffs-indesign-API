@@ -77,6 +77,8 @@ The `source` attribute is where the asset is downloaded from. The `destination` 
 
 InDesign API introduces [input asset caching](../../guides/input-asset-caching/index.md), which allows previously downloaded input assets to be reused across jobs. Input asset caching is supported for files smaller than 100 MB.
 
+File size limits and supported file extensions for input asset caching are subject to change. Any changes will be updated in the documentation.
+
 Caching is enabled by default. Set `params.generalSettings.assetCache.enabled` to `false` to disable it for a job, or contact the InDesign APIs team at [sharewithID@adobe.com](mailto:sharewithID@adobe.com) to disable it for your organization.
 
 Job settings cannot enable caching when it is disabled for your organization, even if `params.generalSettings.assetCache.enabled` is `true`.
