@@ -101,7 +101,7 @@ This refers to files that have been submitted for processing.
 
 * Stored temporarily on the local system during processing.
 * Deleted from the local system after processing is complete.
-* When [input asset caching](../../guides/input-asset-caching/index.md) is enabled (the default), copies of input assets may be retained and reused for up to 24 hours or until the asset's pre-signed URL expires, whichever is sooner.
+* When [input asset caching](../../guides/input-asset-caching/index.md) is enabled (the default), copies of input assets may be retained and reused for up to 24 hours or until the asset's pre-signed URL expires, whichever is sooner. Input asset caching is supported for files smaller than 200 MB.
 
 ### Processed documents
 
