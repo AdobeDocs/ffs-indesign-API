@@ -13,7 +13,7 @@ hideBreadcrumbNav: true
 
 InDesign API introduces input asset caching, a feature that allows previously downloaded input assets to be reused across jobs. This may improve performance in certain scenarios.
 
-Input asset caching is supported for files smaller than 100 MB.
+Input asset caching is supported for files ranging from 1 MB to 100 MB.
 
 File size limits and supported file extensions for input asset caching are subject to change. Any changes will be updated in the documentation.
 

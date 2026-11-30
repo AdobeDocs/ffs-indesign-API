@@ -101,7 +101,7 @@ This refers to files that have been submitted for processing.
 
 * Stored temporarily on the local system during processing.
 * Deleted from the local system after processing is complete.
-* When [input asset caching](../../guides/input-asset-caching/index.md) is enabled (the default), copies of input assets may be retained and reused for up to 24 hours or until the asset's pre-signed URL expires, whichever is sooner. Input asset caching is supported for files smaller than 100 MB.
+* When [input asset caching](../../guides/input-asset-caching/index.md) is enabled (the default), copies of input assets may be retained and reused for up to 24 hours or until the asset's pre-signed URL expires, whichever is sooner. Input asset caching is supported for files ranging from 1 MB to 100 MB.
 
 File size limits and supported file extensions for input asset caching are subject to change. Any changes will be updated in the documentation.
 
