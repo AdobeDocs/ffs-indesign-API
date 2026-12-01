@@ -73,6 +73,16 @@ In the examples above, you can see that data is divided into `source` and `desti
 
 The `source` attribute is where the asset is downloaded from. The `destination` attribute refers to where the asset would be downloaded to.
 
+#### Input asset caching
+
+InDesign API introduces [input asset caching](../../guides/input-asset-caching/index.md), which allows previously downloaded input assets to be reused across jobs. Input asset caching is supported for files ranging from 1 MB to 100 MB.
+
+File size limits and supported file extensions for input asset caching are subject to change. Any changes will be updated in the documentation.
+
+Caching is enabled by default. Set `params.generalSettings.assetCache.enabled` to `false` to disable it for a job, or contact the InDesign APIs team at [sharewithID@adobe.com](mailto:sharewithID@adobe.com) to disable it for your organization.
+
+Job settings cannot enable caching when it is disabled for your organization, even if `params.generalSettings.assetCache.enabled` is `true`.
+
 ### Output assets
 
 The platform supports multiple asset types for output. These asset types signify storage repositories to which the

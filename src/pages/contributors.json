@@ -1,7 +1,7 @@
 {
-  "total": 16,
+  "total": 17,
   "offset": 0,
-  "limit": 16,
+  "limit": 17,
   "data": [
     {
       "page": "/",
@@ -51,7 +51,7 @@
         "https://avatars.githubusercontent.com/u/274493592?v=4",
         "https://avatars.githubusercontent.com/u/41382203?v=4"
       ],
-      "lastUpdated": "11/27/2026"
+      "lastUpdated": "12/1/2026"
     },
     {
       "page": "/getting-started/concepts/",
@@ -61,7 +61,7 @@
         "https://avatars.githubusercontent.com/u/66052604?v=4",
         "https://avatars.githubusercontent.com/u/41382203?v=4"
       ],
-      "lastUpdated": "11/27/2026"
+      "lastUpdated": "11/30/2026"
     },
     {
       "page": "/getting-started/usage/",
@@ -72,7 +72,7 @@
         "https://avatars.githubusercontent.com/u/66052604?v=4",
         "https://avatars.githubusercontent.com/u/41382203?v=4"
       ],
-      "lastUpdated": "11/27/2026"
+      "lastUpdated": "11/30/2026"
     },
     {
       "page": "/guides/",
@@ -84,7 +84,14 @@
         "https://avatars.githubusercontent.com/u/41382203?v=4",
         "https://avatars.githubusercontent.com/u/51445330?v=4"
       ],
-      "lastUpdated": "11/27/2026"
+      "lastUpdated": "11/30/2026"
+    },
+    {
+      "page": "/guides/input-asset-caching/",
+      "avatars": [
+        "https://avatars.githubusercontent.com/u/264675027?v=4"
+      ],
+      "lastUpdated": "11/30/2026"
     },
     {
       "page": "/guides/pdf-to-indesign-conversion-notes/",
