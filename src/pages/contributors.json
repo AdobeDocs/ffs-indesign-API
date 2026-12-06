@@ -45,13 +45,13 @@
     {
       "page": "/getting-started/changelog/",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/274493592?v=4",
         "https://avatars.githubusercontent.com/u/264675027?v=4",
         "https://avatars.githubusercontent.com/u/97463501?v=4",
         "https://avatars.githubusercontent.com/u/66052604?v=4",
-        "https://avatars.githubusercontent.com/u/274493592?v=4",
         "https://avatars.githubusercontent.com/u/41382203?v=4"
       ],
-      "lastUpdated": "12/1/2026"
+      "lastUpdated": "12/6/2026"
     },
     {
       "page": "/getting-started/concepts/",
@@ -112,9 +112,10 @@
     {
       "page": "/guides/working-with-advanced-data-merge-api/",
       "avatars": [
+        "https://avatars.githubusercontent.com/u/274493592?v=4",
         "https://avatars.githubusercontent.com/u/66052604?v=4"
       ],
-      "lastUpdated": "11/6/2026"
+      "lastUpdated": "12/6/2026"
     },
     {
       "page": "/guides/working-with-convert-indesign-to-idml-api/",
