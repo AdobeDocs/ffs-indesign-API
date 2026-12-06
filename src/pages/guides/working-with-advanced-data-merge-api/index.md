@@ -32,9 +32,154 @@ twitter:
 ---
 # Working with Advanced Data Merge API
 
-This guide covers advanced techniques for the [Advanced Data Merge API](../../api/index.md), building on the basics from [Working with the Data Merge API](../working-with-datamerge-api/index.md), including output path variations, conditional visibility, dynamic styling, copyfitting, zip output and pre-signed URL support in CSV.
+This guide covers advanced techniques for the [Advanced Data Merge API](../../api/index.md), building on the basics from [Working with the Data Merge API](../working-with-datamerge-api/index.md), including page and layout selection, output path variations, conditional visibility, dynamic styling, copyfitting, zip output and pre-signed URL support in CSV.
 
+## Page & Layout Selection
 
+Keep a single campaign master template with multiple compositions and sizes, and output only the pages and alternate layouts each record needs. This avoids splitting the master into separate templates for every market or rendition size.
+
+### Configure selection in CSV
+
+Add either or both reserved columns to your Data Merge CSV. They control selection; use your normal text and image fields for document content.
+
+| CSV header | Cell value | Blank cell or absent column |
+|---|---|---|
+| `%Page_Selection` | A single page such as `2`, a range such as `[1-3]`, a list such as `[1, 3-5]`, or `All`. | Retain all pages within the selected layouts. |
+| `%Layout_Selection` | One alternate layout name or a comma-separated list, such as `BASE_1X1,BASE_9X16`. | Retain all layouts. |
+
+Headers use these fixed names, matched case-insensitively with surrounding whitespace ignored. Layout names are **case-sensitive** and must exist in the template.
+
+If neither column is present, existing merge behavior is unchanged. No request or response schema changes are required.
+
+### How selections combine
+
+Each record retains the selected pages from every selected layout:
+
+| `%Page_Selection` | `%Layout_Selection` | Retained content |
+|---|---|---|
+| Blank | Blank | All pages in all layouts |
+| `2` | Blank | Page 2 of every layout |
+| Blank | `BASE_9X16` | Every page of BASE_9X16 |
+| `1` | `BASE_9X16` | Page 1 of BASE_9X16 only |
+| `[1, 3-5]` | `BASE_1X1,BASE_9X16` | Pages 1, 3, 4, and 5 of both layouts |
+
+For example, with five-page `BASE_1X1` and `BASE_9X16` layouts:
+
+```csv
+%Page_Selection,%Layout_Selection,Headline,@Img,&Filename
+3,BASE_9X16,Travel rewards,travel.jpg,Campaign_A
+"[1, 3-5]",,Annual benefits,benefits.jpg,Campaign_B
+,BASE_1X1,Everyday offers,offers.jpg,Campaign_C
+```
+
+The first row retains page 3 of BASE_9X16; the second retains pages 1, 3, 4, and 5 of both layouts; the third retains all five pages of BASE_1X1.
+
+### Note
+
+- Selection is not supported when `allowMultipleRecordsPerPage` is `true`. 
+- Only one %Page_Selection column and one %Layout_Selection column are allowed. Duplicate selection columns cause the job to fail.
+- With selection enabled, separate PNG, JPEG, and PDF page/spread outputs use:
+
+```text
+<base>_<page-number>_<layout-name>.<extension>
+```
+
+For example, `Campaign_A_3_BASE_9X16.png`. Spreads use their first page's number and layout.
+
+- Combined PDF/INDD filenames remain unchanged, such as `merged.indd`. Names are sanitized and duplicates numbered. Without selection columns, existing naming is unchanged.
+- Invalid page ranges or layout names skip the entire record; valid records continue. Every selected layout must contain all requested pages—for example, `[1-4]` skips the record if a selected layout has only three pages.
+
+## Page Selection
+
+Retain only the template pages each record needs, without creating separate templates for individual compositions.
+
+### Configure selection in CSV
+
+Add the reserved `%Page_Selection` column to your Data Merge CSV. It controls selection; use your normal text and image fields for document content.
+
+| CSV header | Cell value | Blank cell or absent column |
+|---|---|---|
+| `%Page_Selection` | A single page such as `2`, a range such as `[1-3]`, a list such as `[1, 3-5]`, or `All`. | Retain all pages within the selected layouts. |
+
+The header is matched case-insensitively with surrounding whitespace ignored.
+
+If the column is absent, existing page-selection behavior is unchanged. No request or response schema changes are required.
+
+### How page selection works
+
+The selected pages are retained from every layout unless `%Layout_Selection` restricts the layouts. Page numbers are **1-based positions within each layout**, in document order; displayed page labels and section numbering are ignored. Without alternate layouts, they are document page positions.
+
+For example, with five-page `BASE_1X1` and `BASE_9X16` layouts:
+
+```csv
+%Page_Selection,Headline,@Img,&Filename
+3,Travel rewards,travel.jpg,Campaign_A
+"[1, 3-5]",Annual benefits,benefits.jpg,Campaign_B
+,Everyday offers,offers.jpg,Campaign_C
+```
+
+The first row retains page 3 of both layouts; the second retains pages 1, 3, 4, and 5 of both layouts; the third retains all pages.
+
+### Note
+
+- Selection is not supported when `allowMultipleRecordsPerPage` is `true`.
+- Only one `%Page_Selection` column is allowed. Duplicate selection columns cause the job to fail.
+- With selection enabled, separate PNG, JPEG, and PDF page/spread outputs use:
+
+```text
+<base>_<page-number>_<layout-name>.<extension>
+```
+
+For example, `Campaign_A_3_BASE_1X1.png`. Spreads use their first page's number and layout.
+
+- Combined PDF/INDD filenames remain unchanged, such as `merged.indd`. Names are sanitized and duplicates numbered. Without selection columns, existing naming is unchanged.
+- Invalid page ranges skip the entire record; valid records continue. Every selected layout must contain all requested pages—for example, `[1-4]` skips the record if a selected layout has only three pages.
+
+## Layout Selection
+
+Retain only the alternate layouts each record needs, while keeping all rendition sizes in one master template.
+
+### Configure selection in CSV
+
+Add the reserved `%Layout_Selection` column to your Data Merge CSV. It controls selection; use your normal text and image fields for document content.
+
+| CSV header | Cell value | Blank cell or absent column |
+|---|---|---|
+| `%Layout_Selection` | One alternate layout name or a comma-separated list, such as `BASE_1X1,BASE_9X16`. | Retain all layouts. |
+
+Layout names are **case-sensitive** and must exist in the template. The header is matched case-insensitively with surrounding whitespace ignored.
+
+If the column is absent, existing layout-selection behavior is unchanged. No request or response schema changes are required.
+
+### How layout selection works
+
+Every page of the selected layouts is retained unless `%Page_Selection` restricts the pages. Leave the layout cell blank to retain all layouts; `All` is not a layout wildcard.
+
+For example, with five-page `BASE_1X1` and `BASE_9X16` layouts:
+
+```csv
+%Layout_Selection,Headline,@Img,&Filename
+BASE_9X16,Travel rewards,travel.jpg,Campaign_A
+"BASE_1X1,BASE_9X16",Annual benefits,benefits.jpg,Campaign_B
+,Everyday offers,offers.jpg,Campaign_C
+```
+
+The first row retains all five pages of BASE_9X16; the second and third retain all pages of both layouts.
+
+### Note
+
+- Selection is not supported when `allowMultipleRecordsPerPage` is `true`.
+- Only one `%Layout_Selection` column is allowed. Duplicate selection columns cause the job to fail.
+- With selection enabled, separate PNG, JPEG, and PDF page/spread outputs use:
+
+```text
+<base>_<page-number>_<layout-name>.<extension>
+```
+
+For example, the first page of the first CSV row produces `Campaign_A_1_BASE_9X16.png` for PNG output. Spreads use their first page's number and layout.
+
+- Combined PDF/INDD filenames remain unchanged, such as `merged.indd`. Names are sanitized and duplicates numbered. Without selection columns, existing naming is unchanged.
+- Invalid layout names or empty layout-list entries skip the entire record; valid records continue.
 
 ## Conditional Visibility & Dynamic Styling
 
@@ -932,6 +1077,7 @@ Example:
 
 #### Note:
 
+- When page or layout selection columns are active, separate PNG, JPEG, and PDF page/spread filenames include the original layout page number and layout name; combined PDF and INDD filenames are unchanged. See [Page & Layout Selection](#page--layout-selection) for details.
 - Advanced Data Merge API (v4) never creates a `rangeX` subfolder for batching. All output files for a job are written directly to the resolved output folder.
 - The API creates one `MissingLinkReport.txt` and one `OversetReport.txt` for the whole job, saved at the root of the output folder. Each report has a separate "Record Range" section for each batch.
 - `recordsPerFile` controls batching (it replaces `pagesPerDocument` from the base API). For example, if `recordsPerFile` is 10 and there are 20 records, the merge creates two batches in the same folder. The first file uses the base filename, and each later file gets a numbered suffix, for example `Template.pdf` and `Template(1).pdf`.

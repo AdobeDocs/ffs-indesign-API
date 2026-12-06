@@ -42,6 +42,12 @@ twitter:
 
 This page contains the release notes and version history for Adobe InDesign APIs. Stay updated with the latest features, improvements, and bug fixes.
 
+## December 10, 2026
+
+### Enhancements
+
+- **Page Selection & Layout Selection**: Use `%Page_Selection` and `%Layout_Selection` CSV columns to output only the pages and alternate layouts each record needs. [Learn more about page and layout selection.][26]
+
 ## December 1, 2026
 
 ### Enhancements
@@ -184,3 +190,4 @@ This page contains the release notes and version history for Adobe InDesign APIs
 [23]: ../../guides/working-with-convert-indesign-to-idml-api/index.md
 [24]: ../../guides/using-adobe-fonts/index.md
 [25]: ../../api/index.md#tag/Advanced-Data-Merge
+[26]: ../../guides/working-with-advanced-data-merge-api/index.md#page--layout-selection
