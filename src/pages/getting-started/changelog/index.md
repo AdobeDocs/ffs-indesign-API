@@ -46,7 +46,7 @@ This page contains the release notes and version history for Adobe InDesign APIs
 
 ### Enhancements
 
-- **Page Selection & Layout Selection**: Use `%Page_Selection` and `%Layout_Selection` CSV columns to output only the pages and alternate layouts each record needs. [Learn more about page and layout selection.][26]
+- **Page Selection & Layout Selection**: Use `%Page_Selection` and `%Layout_Selection` CSV columns to output only the pages and layouts each record needs. [Learn more about page selection and layout selection.][26]
 
 ## December 1, 2026
 
