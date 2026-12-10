@@ -32,9 +32,117 @@ twitter:
 ---
 # Working with Advanced Data Merge API
 
-This guide covers advanced techniques for the [Advanced Data Merge API](../../api/index.md), building on the basics from [Working with the Data Merge API](../working-with-datamerge-api/index.md), including output path variations, conditional visibility, dynamic styling, copyfitting, zip output and pre-signed URL support in CSV.
+This guide covers advanced techniques for the [Advanced Data Merge API](../../api/index.md), building on the basics from [Working with the Data Merge API](../working-with-datamerge-api/index.md), including page and layout selection, output path variations, conditional visibility, dynamic styling, copyfitting, zip output and pre-signed URL support in CSV.
 
+## Page Selection
 
+Keep a single campaign master template with multiple compositions and sizes, and output only the pages each record needs. This avoids splitting the master into separate templates for every market or rendition size.
+
+### Configure selection in CSV
+
+Add the reserved `%Page_Selection` case -insesitive column to your Data Merge CSV. It controls page selection.
+
+| CSV header | Cell value | Blank cell or absent column |
+|---|---|---|
+| `%Page_Selection` | A single page such as `2`, a range such as `[1-3]`, a list such as `[1, 3-5]`, or `All`. | Retain all pages within the selected layouts. |
+
+The column header must use the reserved name `%Page_Selection`, including the leading `%` and underscore. Header matching is **case-insensitive**, and any leading or trailing whitespace is ignored. For example, `%page_selection` and ` %Page_Selection ` are both recognized as `%Page_Selection`.
+
+If the column is absent, existing page-selection behavior is unchanged. No request or response schema changes are required.
+
+### How page selection works
+
+The selected pages are retained. Page numbers are **1-based positions within each layout**, in document order.
+
+The following table shows example CSV data for a template:
+
+| %Page_Selection | Headline        | @Img         | &Filename  |
+|-----------------|-----------------|--------------|------------|
+| 3               | Travel rewards  | travel.jpg   | Campaign_A |
+| [1, 3-5]        | Annual benefits | benefits.jpg | Campaign_B |
+|                 | Everyday offers | offers.jpg   | Campaign_C |
+
+The first row retains page 3 of the document; the second retains pages 1, 3, 4, and 5 of the document; the third retains all pages.
+
+### Note
+
+- Selection is not supported when `allowMultipleRecordsPerPage` is `true`.
+- Only one `%Page_Selection` column is allowed. Duplicate selection columns cause the job to fail.
+- Invalid page ranges skip the entire record; valid records continue.
+- Supported output formats are PNG, JPEG, and PDF with each page or spread exported as a separate file.
+
+### Output file naming
+
+With page selection enabled, filenames for separate PNG, JPEG, and PDF page/spread outputs include the page number and layout name to identify the retained content:
+
+```text
+<base>_<page-number>_<layout-name>.<extension>
+```
+
+For example, `Campaign_A_3_BASE_1X1.png`. 
+
+## Layout Selection
+
+Keep a single campaign master template with multiple compositions and sizes, and output only the layouts each record needs. This avoids splitting the master into separate templates for every market or rendition size.
+
+### Configure selection in CSV
+
+Add the reserved `%Layout_Selection` case-insensitive column to your Data Merge CSV. It controls layout selection.
+
+| CSV header | Cell value | Blank cell or absent column |
+|---|---|---|
+| `%Layout_Selection` | One layout name or a comma-separated list, such as `BASE_1X1,BASE_9X16`. | Retain all layouts. |
+
+The column header must use the reserved name `%Layout_Selection`, including the leading `%` and underscore. Header matching is **case-insensitive**, and any leading or trailing whitespace is ignored. For example, `%layout_selection` and ` %Layout_Selection ` are both recognized as `%Layout_Selection`. Layout names are **case-insensitive** and must exist in the template.
+
+If the column is absent, existing layout-selection behavior is unchanged.
+
+### How layout selection works
+
+Every page of the selected layouts is retained unless `%Page_Selection` restricts the pages. Leave the layout cell blank to retain all layouts.
+
+The following table shows example CSV data for a template with two 5-page layouts, `BASE_1X1` and `BASE_9X16`:
+
+| %Layout_Selection   | Headline        | @Img         | &Filename  |
+|---------------------|-----------------|--------------|------------|
+| BASE_9X16           | Travel rewards  | travel.jpg   | Campaign_A |
+| BASE_1X1,BASE_9X16   | Annual benefits | benefits.jpg | Campaign_B |
+|                     | Everyday offers | offers.jpg   | Campaign_C |
+
+The first row retains all five pages of BASE_9X16; the second and third retain all pages of both layouts.
+
+### Note
+
+- Selection is not supported when `allowMultipleRecordsPerPage` is `true`.
+- Only one `%Layout_Selection` column is allowed. Duplicate selection columns cause the job to fail.
+- Invalid layout names or empty layout-list entries skip the entire record; valid records continue.
+- Supported output formats are PNG, JPEG, and PDF with each page or spread exported as a separate file.
+
+### Output file naming
+
+With layout selection enabled, filenames for separate PNG, JPEG, and PDF page/spread outputs include the page number and layout name to identify the retained content:
+
+```text
+<base>_<page-number>_<layout-name>.<extension>
+```
+
+For example, the first page of the first CSV row produces `Campaign_A_1_BASE_9X16.png` for PNG output.
+
+## Combining Page and Layout Selection
+
+To combine [Page Selection](#page-selection) and [Layout Selection](#layout-selection), include both `%Page_Selection` and `%Layout_Selection` in your CSV. Each record retains the selected pages from every selected layout.
+
+For a template with two five-page layouts, `BASE_1X1` and `BASE_9X16`, the following example CSV values produce these results:
+
+| `%Page_Selection` | `%Layout_Selection` | Data Merge Output |
+|---|---|---|
+| Blank | Blank | All pages in all layouts |
+| `2` | Blank | Page 2 of every layout |
+| Blank | `BASE_9X16` | Every page of BASE_9X16 |
+| `1` | `BASE_9X16` | Page 1 of BASE_9X16 only |
+| `[1, 3-5]` | `BASE_1X1,BASE_9X16` | Pages 1, 3, 4, and 5 of both layouts |
+
+Every selected layout must contain all requested pages. For example, if `%Page_Selection` is `[1-4]` and `%Layout_Selection` is `BASE_1X1,BASE_9X16`, both layouts must have at least four pages. If `BASE_1X1` has five pages but `BASE_9X16` has only three, page 4 does not exist in `BASE_9X16`. The entire CSV record is skipped, so no output is generated for that record from either layout, even though `BASE_1X1` contains all requested pages. Other records with valid selections continue to be processed.
 
 ## Conditional Visibility & Dynamic Styling
 
