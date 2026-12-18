@@ -81,6 +81,9 @@ With page selection enabled, filenames for separate PNG, JPEG, and PDF page/spre
 
 For example, `Campaign_A_3_BASE_1X1.png`. 
 
+### Limitation
+Removing unselected pages may cause automatically generated numbering—such as page numbers and footnote numbers—to differ from the original template.
+
 ## Layout Selection
 
 Keep a single campaign master template with multiple compositions and sizes, and output only the layouts each record needs. This avoids splitting the master into separate templates for every market or rendition size.
@@ -127,6 +130,9 @@ With layout selection enabled, filenames for separate PNG, JPEG, and PDF page/sp
 ```
 
 For example, the first page of the first CSV row produces `Campaign_A_1_BASE_9X16.png` for PNG output.
+
+### Limitation
+Removing unselected pages may cause automatically generated numbering—such as page numbers and footnote numbers—to differ from the original template.
 
 ## Combining Page and Layout Selection
 
